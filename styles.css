@@ -8479,6 +8479,38 @@ div[id*="mic-access-tool-box"] button[class*="reset"] * {
   font-weight: 700 !important;
   color: var(--primary-color, var(--primary, #1A56DB)) !important;
 }
+
+@media (max-width: 768px) {
+.ella-how-it-works .ella-how-inner {
+  flex-direction: column !important;
+  flex-wrap: wrap !important;
+  gap: 32px !important;
+}
+
+.ella-how-it-works .ella-word-content {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+}
+
+.ella-how-it-works .ella-how-image {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  flex: 1 1 100% !important;
+}
+
+.ella-how-it-works .ella-how-image img {
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.ella-how-it-works .ella-word-list {
+  width: 100% !important;
+  margin-inline: 0 !important;
+}
+}
 /* mobile-submenu-overflow-fix */
 @media (max-width: 768px) {
   .navbar .sub-menu.mobile-expanded,
