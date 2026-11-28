@@ -837,6 +837,134 @@ try {
   if (typeof console !== 'undefined' && console.error) console.error('[Zappy] Added component script failed', e);
 }
 
+/* ZAPPY_CUSTOM_JS_START:5d3fdf691196 */
+(function () {
+  function __zappyCustomInit() {
+    try {
+(function() {
+  function initPressCarousel() {
+    var pressSection = document.querySelector('.index-testimonials-section__press');
+    if (!pressSection) return;
+    var grid = pressSection.querySelector('.index-testimonials-section__press-grid');
+    if (!grid || grid.getAttribute('data-press-carousel') === 'ready') return;
+
+    var cards = grid.querySelectorAll('.index-testimonials-section__press-card');
+    if (!cards.length) return;
+
+    // Mark to avoid re-init
+    grid.setAttribute('data-press-carousel', 'ready');
+
+    // Wrap grid in a carousel structure if not already
+    var wrap = document.createElement('div');
+    wrap.className = 'press-carousel-wrap';
+    grid.parentNode.insertBefore(wrap, grid);
+    wrap.appendChild(grid);
+
+    var track = document.createElement('div');
+    track.className = 'press-carousel-track';
+    wrap.insertBefore(track, grid);
+    track.appendChild(grid);
+
+    grid.classList.add('press-carousel-inner');
+
+    // For each card: truncate excerpt to 2 lines and simplify
+    cards.forEach(function(card) {
+      var excerpt = card.querySelector('.index-testimonials-section__press-card-excerpt');
+      if (excerpt) {
+        var text = excerpt.textContent.trim();
+        // Clean up excess whitespace
+        text = text.replace(/\s+/g, ' ');
+        // Truncate to roughly 2 lines (~140 chars for safety, CSS will clamp)
+        excerpt.textContent = text;
+      }
+    });
+
+    // Create navigation buttons
+    var prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'press-nav press-prev';
+    prevBtn.setAttribute('aria-label', 'הקודם');
+    prevBtn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+
+    var nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'press-nav press-next';
+    nextBtn.setAttribute('aria-label', 'הבא');
+    nextBtn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+
+    wrap.appendChild(prevBtn);
+    wrap.appendChild(nextBtn);
+
+    var index = 0;
+    function visibleCount() {
+      var w = window.innerWidth;
+      if (w <= 768) return 1;
+      return 3;
+    }
+    function totalCards() { return cards.length; }
+    function maxIndex() { return Math.max(0, totalCards() - visibleCount()); }
+
+    function update() {
+      var count = visibleCount();
+      var cardWidth = 100 / count;
+      var translate = -(index * cardWidth);
+      track.style.transform = 'translateX(' + (index * 100 / count) + '%)';
+      // In RTL, translateX positive moves right; but we use standard flex with rtl on grid
+      // Use a simpler approach: shift via margin based on percentage
+      grid.style.transform = 'translateX(' + translate + '%)';
+      prevBtn.disabled = index <= 0;
+      nextBtn.disabled = index >= maxIndex();
+    }
+
+    // Note: grid uses direction rtl. We'll handle by translating the track.
+    // Simpler: set grid display flex with no wrap, each card fixed width %
+    function goPrev(e) {
+      if (e) e.preventDefault();
+      index = Math.max(0, index - 1);
+      update();
+    }
+    function goNext(e) {
+      if (e) e.preventDefault();
+      index = Math.min(maxIndex(), index + 1);
+      update();
+    }
+
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNext);
+
+    var resizeTimer;
+    window.addEventListener('resize', function() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function() {
+        index = Math.min(index, maxIndex());
+        update();
+      }, 150);
+    });
+
+    update();
+
+    // Store for potential cleanup
+    grid.setAttribute('data-press-carousel', 'ready');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPressCarousel);
+  } else {
+    initPressCarousel();
+  }
+})();
+    } catch (e) {
+      if (typeof console !== 'undefined' && console.warn) { console.warn('[zappy-custom-js]', e); }
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', __zappyCustomInit);
+  } else {
+    __zappyCustomInit();
+  }
+})();
+/* ZAPPY_CUSTOM_JS_END:5d3fdf691196 */
+
 
 /* ZAPPY_PUBLISHED_LIGHTBOX_RUNTIME */
 (function(){
@@ -4992,7 +5120,12 @@ function fixContrast(){
             }
           }
           var priceEl = block.querySelector('.shipping-price.free');
-          if (priceEl) priceEl.textContent = getText('free');
+          if (priceEl) {
+            // Free-shipping methods may carry the struck-through original price
+            // next to the label; translate only the label, keep the price.
+            var freeLabelEl = priceEl.querySelector('.shipping-free-label') || priceEl;
+            freeLabelEl.textContent = getText('free');
+          }
           var addressEl = block.querySelector('.shipping-address');
           var addressText = formatPickupAddress(method);
           if (addressEl && addressText) addressEl.textContent = addressText;
