@@ -8530,6 +8530,67 @@ div[id*="mic-access-tool-box"] button[class*="reset"] * {
   border-radius: 12px;
   padding: 16px 20px;
 }
+
+.feelings-section .feeling-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--background-color, var(--background, var(--bg-light, #FFFFFF)));
+}
+
+.feelings-section .feeling-card-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #F5EDE8;
+}
+
+.feelings-section .feeling-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.feelings-section .feeling-card:hover .feeling-card-image img {
+  transform: scale(1.05);
+}
+
+.feelings-section .feeling-card > p {
+  padding: 0 18px;
+}
+
+.feelings-section .feeling-card > p:first-of-type {
+  padding-top: 16px;
+}
+
+.feelings-section .feeling-word {
+  padding-bottom: 20px !important;
+}
+/* zappy-self-heal */
+.feelings-section .feeling-card > p { padding: 0 18px !important; }
+
+
+.feelings-section .feeling-card > p {
+  padding: 0 18px;
+}
+
+.feelings-section .feeling-card > p:first-of-type {
+  padding-top: 18px;
+}
+
+.feelings-section .feeling-word {
+  padding-bottom: 16px !important;
+  margin-bottom: 0 !important;
+}
+
+.feelings-section .feeling-card-image {
+  order: 3;
+}
 /* mobile-submenu-overflow-fix */
 @media (max-width: 768px) {
   .navbar .sub-menu.mobile-expanded,
